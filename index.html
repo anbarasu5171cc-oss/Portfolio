@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Anbarasu B — AI / ML Engineer</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap');
+
+:root{
+  --bg: #0a0e14;
+  --panel: #10151f;
+  --panel-line: #1e2633;
+  --copper: #ff8a4d;
+  --teal: #3ddbd9;
+  --text: #e8e6de;
+  --muted: #8b93a7;
+  --muted-dim: #59606f;
+}
+
+*{ margin:0; padding:0; box-sizing:border-box; }
+html{ scroll-behavior:smooth; }
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:'Inter', sans-serif;
+  overflow-x:hidden;
+}
+::selection{ background:var(--copper); color:var(--bg); }
+
+a{ color:inherit; text-decoration:none; }
+
+.mono{ font-family:'JetBrains Mono', monospace; }
+
+/* subtle circuit-grid backdrop across whole page */
+body::before{
+  content:'';
+  position:fixed; inset:0;
+  background-image:
+    linear-gradient(var(--panel-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--panel-line) 1px, transparent 1px);
+  background-size:64px 64px;
+  opacity:.18;
+  pointer-events:none;
+  z-index:0;
+}
+
+/* ---------- NAV ---------- */
+nav{
+  position:fixed; top:0; left:0; right:0; z-index:100;
+  display:flex; align-items:center; justify-content:space-between;
+  padding:22px 5vw;
+  backdrop-filter:blur(10px);
+  background:rgba(10,14,20,.55);
+  border-bottom:1px solid rgba(255,255,255,.06);
+}
+.brand{
+  font-family:'Space Grotesk', sans-serif;
+  font-weight:700; font-size:18px; letter-spacing:.02em;
+  display:flex; align-items:center; gap:10px;
+}
+.brand .dot{ width:8px; height:8px; border-radius:50%; background:var(--copper); box-shadow:0 0 12px var(--copper); }
+.nav-links{ display:flex; gap:34px; }
+.nav-links a{
+  font-family:'JetBrains Mono', monospace;
+  font-size:12px; letter-spacing:.08em; text-transform:uppercase;
+  color:var(--muted);
+  transition:color .25s;
+  position:relative;
+}
+.nav-links a:hover, .nav-links a:focus-visible{ color:var(--teal); }
+.nav-links a::after{
+  content:''; position:absolute; left:0; bottom:-5px; width:0; height:1px; background:var(--teal);
+  transition:width .25s;
+}
+.nav-links a:hover::after{ width:100%; }
+.nav-cta{
+  font-family:'JetBrains Mono', monospace;
+  font-size:12px; padding:9px 16px;
+  border:1px solid var(--copper); color:var(--copper);
+  border-radius:2px; transition:all .25s;
+}
+.nav-cta:hover{ background:var(--copper); color:var(--bg); }
+.nav-toggle{ display:none; }
+
+/* ---------- HERO ---------- */
+.hero{
+  position:relative;
+  min-height:100vh;
+  display:flex; align-items:center;
+  padding:0 5vw;
+  overflow:hidden;
+}
+#hero-canvas{
+  position:absolute; inset:0; z-index:0;
+  opacity:.9;
+}
+.hero-content{ position:relative; z-index:2; max-width:760px; padding-top:60px; }
+.eyebrow{
+  font-family:'JetBrains Mono', monospace;
+  font-size:12px; letter-spacing:.18em; text-transform:uppercase;
+  color:var(--teal);
+  display:flex; align-items:center; gap:10px;
+  margin-bottom:22px;
+}
+.eyebrow::before{ content:''; width:28px; height:1px; background:var(--teal); }
+h1.name{
+  font-family:'Space Grotesk', sans-serif;
+  font-weight:700;
+  font-size:clamp(48px, 9vw, 108px);
+  line-height:.95;
+  letter-spacing:-.02em;
+  margin-bottom:20px;
+}
+h1.name span{ color:var(--copper); }
+.role{
+  font-family:'Space Grotesk', sans-serif;
+  font-size:clamp(18px, 2.4vw, 26px);
+  color:var(--muted);
+  font-weight:500;
+  margin-bottom:26px;
+}
+.hero-desc{
+  font-size:16px; line-height:1.7; color:var(--muted);
+  max-width:520px; margin-bottom:38px;
+}
+.hero-actions{ display:flex; gap:16px; flex-wrap:wrap; }
+.btn-primary, .btn-ghost{
+  font-family:'JetBrains Mono', monospace;
+  font-size:13px; letter-spacing:.04em;
+  padding:14px 26px; border-radius:2px;
+  display:inline-flex; align-items:center; gap:8px;
+  transition:all .25s;
+}
+.btn-primary{ background:var(--copper); color:var(--bg); font-weight:500; }
+.btn-primary:hover{ background:#ffa06f; transform:translateY(-2px); }
+.btn-ghost{ border:1px solid rgba(255,255,255,.18); color:var(--text); }
+.btn-ghost:hover{ border-color:var(--teal); color:var(--teal); }
+
+.scroll-cue{
+  position:absolute; bottom:36px; left:5vw; z-index:2;
+  font-family:'JetBrains Mono', monospace; font-size:11px; color:var(--muted-dim);
+  display:flex; align-items:center; gap:10px;
+  letter-spacing:.1em; text-transform:uppercase;
+}
+.scroll-cue .line{ width:1px; height:34px; background:linear-gradient(var(--muted-dim), transparent); animation:pulse-line 2s ease-in-out infinite; }
+@keyframes pulse-line{ 0%,100%{ opacity:.3; } 50%{ opacity:1; } }
+
+/* ---------- SECTION SHELL ---------- */
+section{ position:relative; z-index:1; padding:130px 5vw; }
+.section-head{ margin-bottom:64px; max-width:640px; }
+.section-num{
+  font-family:'JetBrains Mono', monospace; font-size:12px; color:var(--copper);
+  letter-spacing:.1em; margin-bottom:14px; display:block;
+}
+h2.section-title{
+  font-family:'Space Grotesk', sans-serif; font-weight:700;
+  font-size:clamp(32px, 4vw, 48px); letter-spacing:-.01em; margin-bottom:16px;
+}
+.section-sub{ color:var(--muted); font-size:16px; line-height:1.7; max-width:560px; }
+
+.reveal{ opacity:0; transform:translateY(28px); transition:opacity .7s ease, transform .7s ease; }
+.reveal.in{ opacity:1; transform:translateY(0); }
+
+/* ---------- ABOUT ---------- */
+.about-grid{ display:grid; grid-template-columns:1.2fr .8fr; gap:60px; align-items:start; }
+.about-text p{ color:var(--muted); font-size:16px; line-height:1.85; margin-bottom:18px; }
+.about-text strong{ color:var(--text); font-weight:600; }
+.stat-stack{ display:flex; flex-direction:column; gap:0; border-top:1px solid var(--panel-line); }
+.stat-row{
+  display:flex; justify-content:space-between; align-items:baseline;
+  padding:22px 0; border-bottom:1px solid var(--panel-line);
+}
+.stat-num{ font-family:'Space Grotesk', sans-serif; font-weight:700; font-size:34px; color:var(--teal); }
+.stat-label{ font-family:'JetBrains Mono', monospace; font-size:12px; color:var(--muted); text-align:right; letter-spacing:.04em; }
+
+/* ---------- SKILLS ---------- */
+.skills-board{
+  display:grid; grid-template-columns:repeat(auto-fit, minmax(230px, 1fr)); gap:1px;
+  background:var(--panel-line); border:1px solid var(--panel-line);
+}
+.skill-cell{ background:var(--bg); padding:30px 26px; }
+.skill-cell h3{
+  font-family:'JetBrains Mono', monospace; font-size:12px; color:var(--copper);
+  letter-spacing:.08em; text-transform:uppercase; margin-bottom:18px;
+  display:flex; align-items:center; gap:8px;
+}
+.skill-cell h3::before{ content:''; width:6px; height:6px; background:var(--copper); }
+.tag-row{ display:flex; flex-wrap:wrap; gap:8px; }
+.tag{
+  font-family:'JetBrains Mono', monospace; font-size:12px; color:var(--text);
+  border:1px solid rgba(255,255,255,.14); padding:6px 12px; border-radius:2px;
+  transition:border-color .25s, color .25s;
+}
+.tag:hover{ border-color:var(--teal); color:var(--teal); }
+
+/* ---------- EXPERIENCE (timeline) ---------- */
+.timeline{ border-left:1px solid var(--panel-line); margin-left:6px; }
+.tl-item{ position:relative; padding:0 0 56px 40px; }
+.tl-item:last-child{ padding-bottom:0; }
+.tl-item::before{
+  content:''; position:absolute; left:-6px; top:4px;
+  width:11px; height:11px; border-radius:50%;
+  background:var(--bg); border:2px solid var(--teal);
+}
+.tl-year{ font-family:'JetBrains Mono', monospace; font-size:12px; color:var(--teal); letter-spacing:.06em; margin-bottom:8px; }
+.tl-role{ font-family:'Space Grotesk', sans-serif; font-size:22px; font-weight:600; margin-bottom:4px; }
+.tl-org{ color:var(--muted); font-size:14px; margin-bottom:14px; }
+.tl-item ul{ list-style:none; }
+.tl-item li{ color:var(--muted); font-size:15px; line-height:1.7; padding-left:18px; position:relative; margin-bottom:6px; }
+.tl-item li::before{ content:'—'; position:absolute; left:0; color:var(--muted-dim); }
+.cert-link{
+  display:inline-flex; align-items:center; gap:7px;
+  font-family:'JetBrains Mono', monospace; font-size:11px; letter-spacing:.06em; text-transform:uppercase;
+  color:var(--teal); border:1px solid rgba(61,219,217,.35);
+  padding:6px 14px; border-radius:2px; margin-top:14px;
+  transition:all .25s;
+  background:rgba(61,219,217,.05);
+}
+.cert-link:hover{ background:rgba(61,219,217,.14); border-color:var(--teal); transform:translateY(-1px); }
+.cert-link svg{ flex-shrink:0; }
+
+/* ---------- PROJECTS ---------- */
+.project-grid{ display:grid; grid-template-columns:repeat(auto-fit, minmax(320px, 1fr)); gap:1px; background:var(--panel-line); border:1px solid var(--panel-line); }
+.project-card{ background:var(--bg); padding:34px; transition:background .25s; position:relative; }
+.project-card:hover{ background:var(--panel); }
+.project-idx{ font-family:'JetBrains Mono', monospace; font-size:12px; color:var(--muted-dim); margin-bottom:16px; }
+.project-card h3{ font-family:'Space Grotesk', sans-serif; font-size:20px; font-weight:600; margin-bottom:12px; }
+.project-card p{ color:var(--muted); font-size:14.5px; line-height:1.7; }
+.project-link{
+  display:inline-flex; align-items:center; gap:7px;
+  font-family:'JetBrains Mono', monospace; font-size:11px; letter-spacing:.06em; text-transform:uppercase;
+  color:var(--copper); border:1px solid rgba(255,138,77,.35);
+  padding:6px 14px; border-radius:2px; margin-top:16px;
+  transition:all .25s; background:rgba(255,138,77,.05);
+  opacity:0; transform:translateY(6px);
+}
+.project-card:hover .project-link{
+  opacity:1; transform:translateY(0);
+}
+.project-link:hover{ background:rgba(255,138,77,.16); border-color:var(--copper); transform:translateY(-1px) !important; }
+.project-link svg{ flex-shrink:0; }
+
+/* ---------- EDUCATION ---------- */
+.edu-list{ border-top:1px solid var(--panel-line); }
+.edu-row{
+  display:grid; grid-template-columns:1fr auto auto; gap:24px; align-items:baseline;
+  padding:24px 0; border-bottom:1px solid var(--panel-line);
+}
+.edu-name{ font-family:'Space Grotesk', sans-serif; font-size:18px; font-weight:600; }
+.edu-school{ color:var(--muted); font-size:14px; margin-top:2px; }
+.edu-year{ font-family:'JetBrains Mono', monospace; font-size:13px; color:var(--muted); }
+.edu-score{ font-family:'JetBrains Mono', monospace; font-size:13px; color:var(--teal); }
+
+/* ---------- CONTACT ---------- */
+.contact-wrap{
+  border:1px solid var(--panel-line); padding:70px 5vw; text-align:center;
+  background:radial-gradient(ellipse at center, rgba(255,138,77,.06), transparent 70%);
+}
+.contact-wrap h2{
+  font-family:'Space Grotesk', sans-serif; font-weight:700;
+  font-size:clamp(30px, 5vw, 54px); margin-bottom:20px; letter-spacing:-.01em;
+}
+.contact-wrap p{ color:var(--muted); max-width:480px; margin:0 auto 36px; }
+.contact-links{ display:flex; gap:18px; justify-content:center; flex-wrap:wrap; }
+.contact-links a{
+  font-family:'JetBrains Mono', monospace; font-size:13px;
+  border:1px solid rgba(255,255,255,.18); padding:14px 24px; border-radius:2px;
+  transition:all .25s;
+}
+.contact-links a:hover{ border-color:var(--copper); color:var(--copper); }
+
+footer{
+  padding:34px 5vw; display:flex; justify-content:space-between; align-items:center;
+  font-family:'JetBrains Mono', monospace; font-size:11px; color:var(--muted-dim);
+  border-top:1px solid var(--panel-line); flex-wrap:wrap; gap:10px;
+}
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width:860px){
+  .nav-links{ display:none; }
+  .about-grid{ grid-template-columns:1fr; }
+  .edu-row{ grid-template-columns:1fr; gap:6px; }
+}
+
+@media (prefers-reduced-motion: reduce){
+  html{ scroll-behavior:auto; }
+  .reveal{ transition:none; opacity:1; transform:none; }
+  .scroll-cue .line{ animation:none; }
+}
+
+a:focus-visible, button:focus-visible{ outline:2px solid var(--teal); outline-offset:3px; }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="brand"><span class="dot"></span>AB</div>
+  <div class="nav-links">
+    <a href="#about">About</a>
+    <a href="#skills">Skills</a>
+    <a href="#experience">Experience</a>
+    <a href="#projects">Projects</a>
+    <a href="#education">Education</a>
+  </div>
+  <a class="nav-cta" href="#contact">Contact</a>
+</nav>
+
+<section class="hero">
+  <canvas id="hero-canvas"></canvas>
+  <div class="hero-content">
+    <div class="eyebrow">Tiruchirappalli, Tamil Nadu · Open to work</div>
+    <h1 class="name">ANBARASU B<span>.</span></h1>
+    <div class="role">Aspiring AI / ML Engineer</div>
+    <p class="hero-desc">B.Tech AI &amp; Data Science graduate building ML models, data pipelines, and Streamlit applications — with hands-on internships at IBM and VDart Academy, and a habit of pairing machine learning with real hardware.</p>
+    <div class="hero-actions">
+      <a class="btn-primary" href="mailto:anbarasu5171cc@gmail.com">Get in touch</a>
+      <a class="btn-ghost" href="#projects">View projects</a>
+    </div>
+  </div>
+  <div class="scroll-cue"><div class="line"></div>Scroll</div>
+</section>
+
+<section id="about">
+  <div class="section-head reveal">
+    <span class="section-num">01 — About</span>
+    <h2 class="section-title">Where ML meets the real world</h2>
+  </div>
+  <div class="about-grid">
+    <div class="about-text reveal">
+      <p>I'm a final-year <strong>B.Tech Artificial Intelligence &amp; Data Science</strong> student at Chettinad College of Engineering &amp; Technology, graduating in 2026. My work sits between data and hardware — training models on real datasets, then watching them act on physical signals, from traffic cameras to LEDs.</p>
+      <p>I've interned in <strong>AI/ML at VDart Academy</strong>, where I trained and evaluated supervised and unsupervised models and ran statistical hypothesis testing, and in <strong>full-stack development at IBM</strong>, where I built end-to-end web applications from front end to back end.</p>
+      <p>Outside coursework, I build things that ship: Streamlit apps, automation tools, and a POS system with AI-assisted product recognition. I learn by building, and I'm looking for a team that does the same.</p>
+    </div>
+    <div class="stat-stack reveal">
+      <div class="stat-row"><span class="stat-num">3</span><span class="stat-label">Internships<br>completed</span></div>
+      <div class="stat-row"><span class="stat-num">6</span><span class="stat-label">Projects &amp;<br>concepts built</span></div>
+      <div class="stat-row"><span class="stat-num">2026</span><span class="stat-label">B.Tech AI &amp; Data<br>Science, expected</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="section-head reveal">
+    <span class="section-num">02 — Skills</span>
+    <h2 class="section-title">Toolkit</h2>
+    <p class="section-sub">The languages, libraries, and disciplines I reach for when turning a dataset into a working system.</p>
+  </div>
+  <div class="skills-board reveal">
+    <div class="skill-cell">
+      <h3>Programming</h3>
+      <div class="tag-row"><span class="tag">Python</span><span class="tag">C</span><span class="tag">Java</span></div>
+    </div>
+    <div class="skill-cell">
+      <h3>ML / AI</h3>
+      <div class="tag-row">
+        <span class="tag">Supervised Learning</span><span class="tag">Unsupervised Learning</span>
+        <span class="tag">EDA</span><span class="tag">Hypothesis Testing</span><span class="tag">Statistical Analysis</span>
+      </div>
+    </div>
+    <div class="skill-cell">
+      <h3>Data &amp; Visualization</h3>
+      <div class="tag-row">
+        <span class="tag">Pandas</span><span class="tag">NumPy</span><span class="tag">Matplotlib</span>
+        <span class="tag">Seaborn</span><span class="tag">Power BI</span><span class="tag">Excel</span>
+      </div>
+    </div>
+    <div class="skill-cell">
+      <h3>Data Engineering</h3>
+      <div class="tag-row"><span class="tag">Data Cleaning</span><span class="tag">Preprocessing</span><span class="tag">Feature Engineering</span></div>
+    </div>
+    <div class="skill-cell">
+      <h3>Frameworks &amp; Tools</h3>
+      <div class="tag-row">
+        <span class="tag">Streamlit</span><span class="tag">scikit-learn</span>
+        <span class="tag">Image Processing</span><span class="tag">Arduino</span>
+      </div>
+    </div>
+    <div class="skill-cell">
+      <h3>Working style</h3>
+      <div class="tag-row">
+        <span class="tag">Problem-Solving</span><span class="tag">Communication</span>
+        <span class="tag">Collaboration</span><span class="tag">Time Management</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="section-head reveal">
+    <span class="section-num">03 — Experience</span>
+    <h2 class="section-title">Internships &amp; training</h2>
+  </div>
+  <div class="timeline reveal">
+    <div class="tl-item">
+      <div class="tl-year">2026</div>
+      <div class="tl-role">AI / ML Internship</div>
+      <div class="tl-org">VDart Academy, Mannarpuram</div>
+      <ul>
+        <li>Trained and evaluated ML models using supervised and unsupervised learning on real datasets.</li>
+        <li>Performed EDA, feature engineering, and statistical hypothesis testing with Python (scikit-learn, Pandas).</li>
+      </ul>
+      <a class="cert-link" href="Anbarasu B - A1288 - Completion_Certificate (2).pdf" target="_blank" rel="noopener noreferrer">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+          <polyline points="14 2 14 8 20 8"/>
+          <line x1="16" y1="13" x2="8" y2="13"/>
+          <line x1="16" y1="17" x2="8" y2="17"/>
+          <polyline points="10 9 9 9 8 9"/>
+        </svg>
+        View Certificate
+      </a>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">2023</div>
+      <div class="tl-role">Full Stack Development Internship</div>
+      <div class="tl-org">IBM</div>
+      <ul>
+        <li>Built end-to-end web applications integrating front-end and back-end services.</li>
+        <li>Strengthened structured application design and deployment workflows.</li>
+      </ul>
+      <a class="cert-link" href="IBMCE CEFET1IN Certificate _ IBM Career Education Program.pdf" target="_blank" rel="noopener noreferrer">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+          <polyline points="14 2 14 8 20 8"/>
+          <line x1="16" y1="13" x2="8" y2="13"/>
+          <line x1="16" y1="17" x2="8" y2="17"/>
+          <polyline points="10 9 9 9 8 9"/>
+        </svg>
+        View Certificate
+      </a>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">2023</div>
+      <div class="tl-role">Web Development Internship</div>
+      <div class="tl-org">Skill Vertex</div>
+      <ul>
+        <li>Built responsive web interfaces and practised core web development concepts.</li>
+      </ul>
+      <a class="cert-link" href="Anbarasu.B _ 06_10_2024.pdf" target="_blank" rel="noopener noreferrer">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+          <polyline points="14 2 14 8 20 8"/>
+          <line x1="16" y1="13" x2="8" y2="13"/>
+          <line x1="16" y1="17" x2="8" y2="17"/>
+          <polyline points="10 9 9 9 8 9"/>
+        </svg>
+        View Certificate
+      </a>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="section-head reveal">
+    <span class="section-num">04 — Projects</span>
+    <h2 class="section-title">Selected work</h2>
+    <p class="section-sub">From an IoT traffic controller to a low-resource chatbot — projects where a model had to earn its keep.</p>
+  </div>
+  <div class="project-grid reveal">
+    <div class="project-card">
+      <div class="project-idx">Final Year Project</div>
+      <h3>Smart Traffic Signal Optimization</h3>
+      <p>Real-time traffic management system that adjusts signal timing to live vehicle density. Uses image processing to detect and count vehicles from camera and video input, simulated with Arduino and LEDs — ML and IoT working as one system.</p>
+    </div>
+    <div class="project-card">
+      <div class="project-idx">Streamlit App</div>
+      <h3>ML Practice Platform</h3>
+      <p>Interactive app covering the full ML pipeline — preprocessing, training, evaluation, and visualization — with algorithm selection and side-by-side performance comparison, built with Python, scikit-learn, and Streamlit.</p>
+      <a class="project-link" href="https://machine-learning-practice-session-5vzkjgkadz9uyrqdb2yfux.streamlit.app/" target="_blank" rel="noopener noreferrer">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+          <polyline points="15 3 21 3 21 9"/>
+          <line x1="10" y1="14" x2="21" y2="3"/>
+        </svg>
+        Live Demo
+      </a>
+    </div>
+    <div class="project-card">
+      <div class="project-idx">Automation Tool</div>
+      <h3>Folder Creation Automation</h3>
+      <p>A Python and Streamlit tool that auto-generates structured project directories, cutting setup errors and manual effort for new projects.</p>
+      <a class="project-link" href="https://foldercreation-zwasmz5c3jhwzelwtofykt.streamlit.app/" target="_blank" rel="noopener noreferrer">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+          <polyline points="15 3 21 3 21 9"/>
+          <line x1="10" y1="14" x2="21" y2="3"/>
+        </svg>
+        Live Demo
+      </a>
+    </div>
+    <div class="project-card">
+      <div class="project-idx">Full-Stack AI System</div>
+      <h3>Smart Grocery Store &amp; POS System</h3>
+      <p>Full-stack AI-powered grocery management and POS system with intelligent billing, inventory, customer management, analytics, and AI-assisted product recognition, wrapped in a real-time enterprise dashboard.</p>
+    </div>
+    <div class="project-card">
+      <div class="project-idx">NLP</div>
+      <h3>Low-Resource Chatbot</h3>
+      <p>An AI chatbot optimized for low data and low GPU usage, with an efficient learning pipeline built for cost-effective training.</p>
+    </div>
+    <div class="project-card">
+      <div class="project-idx">Concept</div>
+      <h3>AI Recruitment System</h3>
+      <p>Automated candidate screening based on contextual suitability matching rather than keyword search, with a voice-interaction layer planned.</p>
+    </div>
+  </div>
+</section>
+
+<section id="education">
+  <div class="section-head reveal">
+    <span class="section-num">05 — Education</span>
+    <h2 class="section-title">Academic record</h2>
+  </div>
+  <div class="edu-list reveal">
+    <div class="edu-row">
+      <div><div class="edu-name">B.Tech — Artificial Intelligence &amp; Data Science</div><div class="edu-school">Chettinad College of Engineering &amp; Technology, Karur</div></div>
+      <div class="edu-year">2022 – 2026</div>
+      <div class="edu-score">72%</div>
+    </div>
+    <div class="edu-row">
+      <div><div class="edu-name">Higher Secondary Certificate</div><div class="edu-school">Vivekananda Higher Secondary School, Trichy</div></div>
+      <div class="edu-year">2022</div>
+      <div class="edu-score">55%</div>
+    </div>
+    <div class="edu-row">
+      <div><div class="edu-name">Secondary School Certificate</div><div class="edu-school">Vivekananda Higher Secondary School, Trichy</div></div>
+      <div class="edu-year">2020</div>
+      <div class="edu-score">63%</div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="contact-wrap reveal">
+    <h2>Let's build something.</h2>
+    <p>Looking for an entry-level AI / ML role where I can turn data into products people actually use.</p>
+    <div class="contact-links">
+      <a href="mailto:anbarasu5171cc@gmail.com">anbarasu5171cc@gmail.com</a>
+      <a href="tel:+918015396103">+91 80153 96103</a>
+      <a href="#about">Tiruchirappalli, Tamil Nadu</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span>© 2026 Anbarasu B</span>
+  <span>Built with intent, not templates.</span>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+/* ---------- 3D hero: node-and-trace network ---------- */
+(function(){
+  const canvas = document.getElementById('hero-canvas');
+  const hero = document.querySelector('.hero');
+  let w = hero.clientWidth, h = hero.clientHeight;
+
+  const renderer = new THREE.WebGLRenderer({ canvas: canvas, alpha: true, antialias: true });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  renderer.setSize(w, h);
+
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(48, w / h, 0.1, 100);
+  camera.position.set(0, 0, 11);
+
+  const group = new THREE.Group();
+  scene.add(group);
+
+  // Node network built from an icosahedron's vertices/edges
+  const icoGeo = new THREE.IcosahedronGeometry(4.6, 1);
+  const posAttr = icoGeo.attributes.position;
+  const nodePositions = [];
+  const seen = new Set();
+  for (let i = 0; i < posAttr.count; i++) {
+    const x = posAttr.getX(i), y = posAttr.getY(i), z = posAttr.getZ(i);
+    const key = x.toFixed(2) + ',' + y.toFixed(2) + ',' + z.toFixed(2);
+    if (!seen.has(key)) { seen.add(key); nodePositions.push(new THREE.Vector3(x, y, z)); }
+  }
+
+  // Edges (traces)
+  const edgesGeo = new THREE.EdgesGeometry(icoGeo);
+  const edgeMat = new THREE.LineBasicMaterial({ color: 0x3ddbd9, transparent: true, opacity: 0.28 });
+  const edges = new THREE.LineSegments(edgesGeo, edgeMat);
+  group.add(edges);
+
+  // Nodes (small spheres, copper glow)
+  const nodeGeo = new THREE.SphereGeometry(0.055, 10, 10);
+  const nodeMat = new THREE.MeshBasicMaterial({ color: 0xff8a4d });
+  const nodeMatDim = new THREE.MeshBasicMaterial({ color: 0x3ddbd9 });
+  nodePositions.forEach((p, i) => {
+    const mat = i % 4 === 0 ? nodeMat : nodeMatDim;
+    const mesh = new THREE.Mesh(nodeGeo, mat);
+    mesh.position.copy(p);
+    group.add(mesh);
+  });
+
+  // Ambient particle field for depth
+  const particleCount = 260;
+  const particleGeo = new THREE.BufferGeometry();
+  const particlePos = new Float32Array(particleCount * 3);
+  for (let i = 0; i < particleCount; i++) {
+    particlePos[i * 3] = (Math.random() - 0.5) * 26;
+    particlePos[i * 3 + 1] = (Math.random() - 0.5) * 16;
+    particlePos[i * 3 + 2] = (Math.random() - 0.5) * 16 - 4;
+  }
+  particleGeo.setAttribute('position', new THREE.BufferAttribute(particlePos, 3));
+  const particleMat = new THREE.PointsMaterial({ color: 0x8b93a7, size: 0.035, transparent: true, opacity: 0.5 });
+  const particles = new THREE.Points(particleGeo, particleMat);
+  scene.add(particles);
+
+  // Pulses traveling along random edges
+  const pulseGeo = new THREE.SphereGeometry(0.09, 8, 8);
+  const pulseMat = new THREE.MeshBasicMaterial({ color: 0xffffff });
+  const PULSE_COUNT = 7;
+  const pulses = [];
+  const edgePositions = edgesGeo.attributes.position;
+  const edgeCount = edgePositions.count / 2;
+  for (let i = 0; i < PULSE_COUNT; i++) {
+    const mesh = new THREE.Mesh(pulseGeo, pulseMat.clone());
+    const edgeIdx = Math.floor(Math.random() * edgeCount);
+    const a = new THREE.Vector3().fromBufferAttribute(edgePositions, edgeIdx * 2);
+    const b = new THREE.Vector3().fromBufferAttribute(edgePositions, edgeIdx * 2 + 1);
+    mesh.userData = { a, b, t: Math.random(), speed: 0.15 + Math.random() * 0.2 };
+    group.add(mesh);
+    pulses.push(mesh);
+  }
+
+  group.rotation.x = 0.25;
+  group.rotation.y = 0.4;
+
+  let targetRotX = group.rotation.x, targetRotY = group.rotation.y;
+  let mouseX = 0, mouseY = 0;
+
+  window.addEventListener('mousemove', (e) => {
+    mouseX = (e.clientX / window.innerWidth - 0.5);
+    mouseY = (e.clientY / window.innerHeight - 0.5);
+    targetRotY = 0.4 + mouseX * 0.5;
+    targetRotX = 0.25 - mouseY * 0.3;
+  });
+
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const clock = new THREE.Clock();
+
+  function animate() {
+    requestAnimationFrame(animate);
+    const dt = clock.getDelta();
+    const t = clock.getElapsedTime();
+
+    if (!reduceMotion) {
+      group.rotation.y += (targetRotY + t * 0.03 - group.rotation.y) * 0.04;
+      group.rotation.x += (targetRotX - group.rotation.x) * 0.04;
+      particles.rotation.y += dt * 0.01;
+
+      pulses.forEach(p => {
+        p.userData.t += dt * p.userData.speed;
+        if (p.userData.t > 1) {
+          p.userData.t = 0;
+          const edgeIdx = Math.floor(Math.random() * edgeCount);
+          p.userData.a.fromBufferAttribute(edgePositions, edgeIdx * 2);
+          p.userData.b.fromBufferAttribute(edgePositions, edgeIdx * 2 + 1);
+        }
+        p.position.lerpVectors(p.userData.a, p.userData.b, p.userData.t);
+      });
+    }
+
+    renderer.render(scene, camera);
+  }
+  animate();
+
+  window.addEventListener('resize', () => {
+    w = hero.clientWidth; h = hero.clientHeight;
+    camera.aspect = w / h;
+    camera.updateProjectionMatrix();
+    renderer.setSize(w, h);
+  });
+})();
+
+/* ---------- scroll reveal ---------- */
+(function(){
+  const items = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('in');
+        io.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  items.forEach(el => io.observe(el));
+})();
+</script>
+
+</body>
+</html>
